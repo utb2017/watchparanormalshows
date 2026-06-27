@@ -1,0 +1,78 @@
+---
+import { categories } from '../data/categories';
+import { site } from '../data/site';
+---
+
+<section class="section" aria-labelledby="categories-heading">
+  <div class="container">
+    <h2 id="categories-heading">Paranormal Shows by Category</h2>
+    <p class="lead mb-8">
+      From ghost hunting to spiritual documentaries — what to watch in each genre and where it
+      streams right now.
+    </p>
+    <div class="space-y-8">
+      {
+        categories.map((cat) => (
+          <article class="card">
+            <h3 class="text-xl mb-2">{cat.title}</h3>
+            <p style="color: var(--color-text-muted);">{cat.description}</p>
+            <h4 class="text-sm font-semibold mt-4 mb-2" style="color: var(--color-amethyst-soft); text-transform: uppercase; letter-spacing: 0.05em;">
+              Top picks &amp; where to watch
+            </h4>
+            <ul class="space-y-2">
+              {cat.picks.map((pick) => (
+                <li>
+                  <strong>{pick.title}</strong>
+                  {' — '}
+                  <a href={pick.url} target="_blank" rel="noopener nofollow">
+                    {pick.where}
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <p class="mt-4 pt-4" style="border-top: 1px solid var(--color-border); font-size: 0.9375rem;">
+              <span class="badge badge-featured mr-2">SparkTV</span>
+              {cat.sparktvLane}{' '}
+              <a href={site.sparktv.url} target="_blank" rel="noopener">
+                Explore SparkTV →
+              </a>
+            </p>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .space-y-8 > * + * {
+    margin-top: 2rem;
+  }
+  .space-y-2 > * + * {
+    margin-top: 0.5rem;
+  }
+  .mb-2 {
+    margin-bottom: 0.5rem;
+  }
+  .mb-8 {
+    margin-bottom: 2rem;
+  }
+  .mt-4 {
+    margin-top: 1rem;
+  }
+  .pt-4 {
+    padding-top: 1rem;
+  }
+  .mr-2 {
+    margin-right: 0.5rem;
+  }
+  .text-xl {
+    font-size: 1.25rem;
+  }
+  .text-sm {
+    font-size: 0.875rem;
+  }
+  .font-semibold {
+    font-weight: 600;
+  }
+</style>

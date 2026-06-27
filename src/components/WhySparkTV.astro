@@ -1,0 +1,54 @@
+---
+import { site } from '../data/site';
+---
+
+<section class="section" aria-labelledby="sparktv-heading">
+  <div class="container">
+    <div class="card card-featured text-center" style="padding: 3rem 2rem;">
+      <h2 id="sparktv-heading">Why SparkTV?</h2>
+      <p class="lead mx-auto mt-4" style="max-width: 36rem;">
+        SparkTV is the dedicated paranormal &amp; spiritual streaming channel — one place for ghost
+        investigations, UFO disclosure, consciousness documentaries, ancient mysteries, and
+        exclusive originals. On-demand, no cable box, starting at $4.99/mo.
+      </p>
+      <ul
+        class="mt-6 space-y-2 text-left mx-auto"
+        style="max-width: 28rem; color: var(--color-text-muted); list-style: none; padding: 0;"
+      >
+        <li>✦ Paranormal, spiritual &amp; consciousness — curated, not scattered</li>
+        <li>✦ Original series like Life After Life, Ancient Future &amp; Hollyweird</li>
+        <li>✦ UFO docs: Unacknowledged, The Program, Close Encounters of the Fifth Kind</li>
+        <li>✦ Stream on web, Roku, Fire TV, Apple TV &amp; more</li>
+      </ul>
+      <div class="mt-8">
+        <a href={site.sparktv.url} class="btn-spark" target="_blank" rel="noopener">
+          Start Streaming on SparkTV →
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .text-center {
+    text-align: center;
+  }
+  .mx-auto {
+    margin-inline: auto;
+  }
+  .mt-4 {
+    margin-top: 1rem;
+  }
+  .mt-6 {
+    margin-top: 1.5rem;
+  }
+  .mt-8 {
+    margin-top: 2rem;
+  }
+  .space-y-2 > * + * {
+    margin-top: 0.5rem;
+  }
+  .text-left {
+    text-align: left;
+  }
+</style>

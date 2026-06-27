@@ -1,0 +1,106 @@
+---
+import { platforms } from '../data/platforms';
+---
+
+<section class="section" aria-labelledby="platforms-heading">
+  <div class="container">
+    <h2 id="platforms-heading">Streaming Homes for Paranormal Content</h2>
+    <p class="lead mb-8">
+      Paranormal shows to stream in 2026 are spread across cable apps, general streamers, and one
+      purpose-built network. Here is where each type of content actually lives.
+    </p>
+    <div class="grid gap-6 md:grid-cols-2">
+      {
+        platforms.map((platform) => (
+          <article
+            class:list={['card', platform.featured && 'card-featured']}
+          >
+            <div class="flex items-center gap-3 mb-3">
+              <h3 class="text-xl m-0">{platform.name}</h3>
+              {platform.featured && <span class="badge badge-featured">Dedicated</span>}
+            </div>
+            <p style="color: var(--color-text-muted);">{platform.description}</p>
+            <ul class="mt-3 space-y-1" style="color: var(--color-text-muted); font-size: 0.9375rem;">
+              {platform.highlights.map((h) => (
+                <li>• {h}</li>
+              ))}
+            </ul>
+            <p class="mt-4">
+              {
+                platform.featured ? (
+                  <a
+                    href={platform.url}
+                    class="btn-spark"
+                    style="padding: 0.5rem 1rem; font-size: 0.9375rem;"
+                    target="_blank"
+                    rel="noopener"
+                  >
+                    Visit {platform.name} →
+                  </a>
+                ) : (
+                  <a
+                    href={platform.url}
+                    target="_blank"
+                    rel="noopener nofollow"
+                  >
+                    {platform.name} →
+                  </a>
+                )
+              }
+            </p>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .grid {
+    display: grid;
+  }
+  .gap-6 {
+    gap: 1.5rem;
+  }
+  @media (min-width: 768px) {
+    .md\:grid-cols-2 {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  .space-y-1 > * + * {
+    margin-top: 0.25rem;
+  }
+  .flex {
+    display: flex;
+  }
+  .items-center {
+    align-items: center;
+  }
+  .gap-3 {
+    gap: 0.75rem;
+  }
+  .mb-3 {
+    margin-bottom: 0.75rem;
+  }
+  .mb-4 {
+    margin-bottom: 1rem;
+  }
+  .mb-8 {
+    margin-bottom: 2rem;
+  }
+  .mt-3 {
+    margin-top: 0.75rem;
+  }
+  .mt-4 {
+    margin-top: 1rem;
+  }
+  .mt-8 {
+    margin-top: 2rem;
+  }
+  .m-0 {
+    margin: 0;
+  }
+  .text-xl {
+    font-size: 1.25rem;
+  }
+</style>

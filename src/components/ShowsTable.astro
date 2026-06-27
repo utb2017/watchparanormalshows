@@ -1,0 +1,47 @@
+---
+import { shows } from '../data/shows';
+---
+
+<section class="section" aria-labelledby="shows-heading">
+  <div class="container">
+    <h2 id="shows-heading">Popular Paranormal Shows &amp; Where to Stream Them</h2>
+    <p class="lead mb-8">
+      Looking for a specific title? This table captures the most-searched &ldquo;where to watch
+      [show]&rdquo; queries — verified for 2026 availability in the US.
+    </p>
+    <div style="overflow-x: auto;">
+      <table class="shows-table">
+        <thead>
+          <tr>
+            <th scope="col">Show</th>
+            <th scope="col">Genre</th>
+            <th scope="col">Where to Watch (2026)</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            shows.map((show) => (
+              <tr>
+                <td data-label="Show">
+                  <strong>{show.title}</strong>
+                </td>
+                <td data-label="Genre">{show.genre}</td>
+                <td data-label="Where to Watch">
+                  <a href={show.url} target="_blank" rel="noopener nofollow">
+                    {show.where}
+                  </a>
+                </td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<style>
+  .mb-8 {
+    margin-bottom: 2rem;
+  }
+</style>

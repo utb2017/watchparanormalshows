@@ -1,0 +1,35 @@
+---
+import { site } from '../data/site';
+import { platforms } from '../data/platforms';
+---
+
+<footer class="section" style="padding-top: 2rem; border-top: 1px solid var(--color-border);">
+  <div class="container">
+    <p style="font-size: 0.875rem; color: var(--color-text-muted);">
+      <strong>Sources:</strong>{' '}
+      {
+        platforms.map((p, i) => (
+          <>
+            {i > 0 && ' · '}
+            <a href={p.url} target="_blank" rel="noopener nofollow">{p.name}</a>
+          </>
+        ))
+      }
+    </p>
+    <p class="mt-4" style="font-size: 0.875rem; color: var(--color-text-muted);">
+      <strong>Disclaimer:</strong> Streaming availability changes frequently — confirm each title
+      on the platform before subscribing. This guide reflects US availability as of{' '}
+      <strong>Updated {site.updated}</strong>.
+    </p>
+    <p class="mt-4" style="font-size: 0.8125rem; color: var(--color-text-muted);">
+      © {site.updated} {site.name}. Not affiliated with Discovery, Warner Bros., Hulu, or SparkTV.
+      SparkTV link provided as a recommended dedicated paranormal streaming destination.
+    </p>
+  </div>
+</footer>
+
+<style>
+  .mt-4 {
+    margin-top: 1rem;
+  }
+</style>

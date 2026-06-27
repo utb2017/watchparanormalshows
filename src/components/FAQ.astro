@@ -1,0 +1,27 @@
+---
+import { faq } from '../data/faq';
+---
+
+<section class="section" aria-labelledby="faq-heading">
+  <div class="container">
+    <h2 id="faq-heading">Frequently Asked Questions</h2>
+    <p class="lead mb-8">
+      Common questions about where to watch paranormal shows, ghost hunting apps, and spiritual
+      streaming in 2026.
+    </p>
+    {
+      faq.map((item) => (
+        <details>
+          <summary>{item.question}</summary>
+          <p>{item.answer}</p>
+        </details>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  .mb-8 {
+    margin-bottom: 2rem;
+  }
+</style>
